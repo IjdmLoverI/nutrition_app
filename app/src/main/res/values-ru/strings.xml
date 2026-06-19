@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NutriSnap</string>
+
+    <!-- Tabs -->
+    <string name="tab_diary">Дневник</string>
+    <string name="tab_capture">Снимок</string>
+    <string name="tab_history">История</string>
+    <string name="tab_recipes">Рецепты</string>
+    <string name="tab_settings">Настройки</string>
+
+    <!-- Common -->
+    <string name="common_save">Сохранить</string>
+    <string name="common_cancel">Отмена</string>
+    <string name="common_retry">Повторить</string>
+    <string name="common_add">Добавить</string>
+
+    <!-- Errors -->
+    <string name="error_no_network">Нет соединения с интернетом. Проверьте сеть и повторите.</string>
+    <string name="error_unauthorized">Ключ ИИ отсутствует или неверный. Добавьте его в local.properties.</string>
+    <string name="error_recognition_failed">Не удалось распознать еду на фото. Попробуйте другой снимок или введите вручную.</string>
+    <string name="error_bad_response">ИИ вернул неожиданный ответ. Попробуйте ещё раз.</string>
+    <string name="error_server">Сервис ИИ сейчас недоступен. Попробуйте позже.</string>
+    <string name="error_camera_denied">Доступ к камере выключен. Включите его в настройках, чтобы снимать блюда.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome">Добро пожаловать в NutriSnap</string>
+    <string name="onboarding_subtitle">Сфотографируйте блюдо, узнайте его состав, достигайте целей.</string>
+    <string name="onboarding_about_you">О вас</string>
+    <string name="get_started">Начать</string>
+    <string name="sex">Пол</string>
+    <string name="male">Мужской</string>
+    <string name="female">Женский</string>
+    <string name="age">Возраст</string>
+    <string name="height">Рост</string>
+    <string name="weight">Вес</string>
+    <string name="activity">Активность</string>
+    <string name="activity_sedentary">Малоподвижный</string>
+    <string name="activity_light">Лёгкая</string>
+    <string name="activity_moderate">Умеренная</string>
+    <string name="activity_active">Активный</string>
+    <string name="activity_very_active">Очень активный</string>
+
+    <!-- Diary -->
+    <string name="diary_title">Сегодня</string>
+    <string name="diary_calories">Калории</string>
+    <string name="diary_empty">Пока нет записей. Нажмите «Снимок», чтобы добавить.</string>
+
+    <!-- Capture -->
+    <string name="recognizing">Распознаём…</string>
+    <string name="snap_to_log">Сфотографируйте блюдо, чтобы записать</string>
+    <string name="take_photo">Сделать фото</string>
+    <string name="choose_library">Выбрать из галереи</string>
+    <string name="dish">Блюдо</string>
+    <string name="name">Название</string>
+    <string name="nutrition">Пищевая ценность</string>
+    <string name="protein">Белки</string>
+    <string name="fat">Жиры</string>
+    <string name="carbs">Углеводы</string>
+
+    <!-- History -->
+    <string name="last_7_days">Последние 7 дней</string>
+
+    <!-- Recipes -->
+    <string name="your_ingredients">Ваши ингредиенты</string>
+    <string name="add_ingredient">Добавить ингредиент</string>
+    <string name="suggest_recipes">Подобрать рецепты</string>
+    <string name="suggestions">Предложения</string>
+    <string name="favorites">Избранное</string>
+    <string name="ingredients">Ингредиенты</string>
+    <string name="steps">Шаги</string>
+    <string name="save_to_favorites">В избранное</string>
+    <string name="remove_from_favorites">Убрать из избранного</string>
+
+    <!-- Settings -->
+    <string name="daily_goals">Дневные цели</string>
+    <string name="profile">Профиль</string>
+    <string name="edit_profile_goals">Изменить профиль и цели</string>
+    <string name="edit_profile">Изменить профиль</string>
+    <string name="ai_provider">Поставщик ИИ</string>
+    <string name="provider">Поставщик</string>
+    <string name="api_key">Ключ API</string>
+    <string name="configured">Настроен</string>
+    <string name="missing">Отсутствует</string>
+    <string name="about">О приложении</string>
+    <string name="version">Версия</string>
+    <string name="about_blurb">NutriSnap оценивает пищевую ценность по фото. Оценки приблизительны — при необходимости отредактируйте перед сохранением.</string>
+
+    <!-- Permission rationale -->
+    <string name="camera_rationale">NutriSnap нужен доступ к камере, чтобы фотографировать блюда и оценивать их пищевую ценность.</string>
+    <string name="health_rationale">NutriSnap записывает добавленные блюда в Health Connect для синхронизации между устройствами.</string>
+    <string name="health_connect_unavailable">Health Connect недоступен на этом устройстве. Дневник продолжит работать локально.</string>
+</resources>
