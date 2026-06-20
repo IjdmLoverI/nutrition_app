@@ -10,8 +10,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -39,14 +41,23 @@ import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DiaryScreen(vm: DiaryViewModel = hiltViewModel()) {
+fun DiaryScreen(onAddMeal: () -> Unit, vm: DiaryViewModel = hiltViewModel()) {
     LaunchedEffect(Unit) { vm.reload() }   // refresh when returning to the tab
 
     val meals by vm.meals.collectAsState()
     val goals by vm.goals.collectAsState()
     val day by vm.day.collectAsState()
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.diary_title)) }) }) { padding ->
+    Scaffold(
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.diary_title)) }) },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = onAddMeal,
+                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                text = { Text(stringResource(R.string.add_meal)) },
+            )
+        },
+    ) { padding ->
         LazyColumn(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
             item {
                 MacroSummary(total = meals.totalMacros(), goals = goals)

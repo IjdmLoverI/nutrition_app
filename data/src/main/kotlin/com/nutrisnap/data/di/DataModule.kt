@@ -6,6 +6,7 @@ import com.nutrisnap.data.db.NutritionDao
 import com.nutrisnap.data.db.NutritionDatabase
 import com.nutrisnap.data.net.AnthropicApi
 import com.nutrisnap.data.net.GeminiApi
+import com.nutrisnap.data.net.TheMealDbApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -74,8 +75,21 @@ object DataModule {
     }
 
     @Provides @Singleton
+    fun theMealDbApi(json: Json): TheMealDbApi =
+        Retrofit.Builder()
+            .baseUrl("https://www.themealdb.com/api/json/v1/1/")
+            .client(OkHttpClient.Builder().build())
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+            .create(TheMealDbApi::class.java)
+
+    @Provides @Singleton
     fun database(@ApplicationContext context: Context): NutritionDatabase =
-        Room.databaseBuilder(context, NutritionDatabase::class.java, "nutrisnap.db").build()
+        // ponytail: favorites are local + pre-release, so wipe on schema change
+        // instead of writing a migration.
+        Room.databaseBuilder(context, NutritionDatabase::class.java, "nutrisnap.db")
+            .fallbackToDestructiveMigration()
+            .build()
 
     @Provides
     fun dao(db: NutritionDatabase): NutritionDao = db.dao()

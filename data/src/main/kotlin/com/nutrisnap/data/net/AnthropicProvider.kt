@@ -28,6 +28,11 @@ class AnthropicProvider @Inject constructor(
         return parseRecipes(json, firstText(envelope))
     }
 
+    override suspend fun estimateMacros(items: List<com.nutrisnap.domain.MealItem>): Macros {
+        val envelope = execute(AnthropicBodies.estimate(items))
+        return parseRecognition(json, firstText(envelope)).macros
+    }
+
     private suspend fun execute(body: JsonObject): MessageEnvelope {
         val response = try {
             api.messages(body)

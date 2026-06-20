@@ -38,3 +38,18 @@ class MacrosTest {
         assertNull(total.fiber)
     }
 }
+
+class MealItemsTest {
+    @Test fun keepsValidDropsBlankAndNonPositiveGrams() {
+        val rows = listOf(
+            "Chicken" to "150",   // valid
+            "" to "100",          // blank name → dropped
+            "Rice" to "0",        // zero grams → dropped
+            "Oil" to "-5",        // negative (no minus survives digit filter, but guard anyway)
+            "Apple" to "abc",     // non-numeric → dropped
+            "  Bread  " to " 40 ", // trimmed → valid
+        )
+        val items = mealItemsFrom(rows)
+        assertEquals(listOf(MealItem("Chicken", 150), MealItem("Bread", 40)), items)
+    }
+}

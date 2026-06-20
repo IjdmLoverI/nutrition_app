@@ -43,6 +43,31 @@ internal object GeminiBodies {
         putJsonObject("generationConfig") { put("responseMimeType", "application/json") }
     }
 
+    fun estimate(items: List<com.nutrisnap.domain.MealItem>): JsonObject = buildJsonObject {
+        putJsonObject("systemInstruction") {
+            putJsonArray("parts") {
+                addJsonObject {
+                    put("text",
+                        "You are a nutrition estimator. Estimate the TOTAL nutrition for the " +
+                        "listed foods at the given gram weights. Return ONLY a JSON object with " +
+                        "keys: name (a short summary label, never empty), calories (integer kcal), " +
+                        "protein, fat, carbs (grams as numbers), and optionally fiber, sugar (grams).")
+                }
+            }
+        }
+        putJsonArray("contents") {
+            addJsonObject {
+                putJsonArray("parts") {
+                    addJsonObject {
+                        put("text", "Estimate total nutrition for: " +
+                            items.joinToString(", ") { "${it.grams} g ${it.name}" } + ".")
+                    }
+                }
+            }
+        }
+        putJsonObject("generationConfig") { put("responseMimeType", "application/json") }
+    }
+
     fun recipes(ingredients: List<String>): JsonObject = buildJsonObject {
         putJsonObject("systemInstruction") {
             putJsonArray("parts") {

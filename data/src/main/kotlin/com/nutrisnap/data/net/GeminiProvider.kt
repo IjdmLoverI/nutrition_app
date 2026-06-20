@@ -32,6 +32,11 @@ class GeminiProvider @Inject constructor(
         return AnthropicProvider.parseRecipes(json, text)
     }
 
+    override suspend fun estimateMacros(items: List<com.nutrisnap.domain.MealItem>): com.nutrisnap.domain.Macros {
+        val text = generate(GeminiBodies.estimate(items))
+        return AnthropicProvider.parseRecognition(json, text).macros
+    }
+
     private suspend fun generate(body: JsonObject): String {
         if (apiKey.isBlank()) throw AiError.Unauthorized
         val response = try {

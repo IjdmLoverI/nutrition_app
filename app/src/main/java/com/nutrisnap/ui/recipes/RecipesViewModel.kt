@@ -2,9 +2,10 @@ package com.nutrisnap.ui.recipes
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nutrisnap.domain.AIProvider
 import com.nutrisnap.domain.DiaryRepository
+import com.nutrisnap.domain.RECIPE_PAGE_SIZE
 import com.nutrisnap.domain.Recipe
+import com.nutrisnap.domain.RecipeSuggester
 import com.nutrisnap.ui.components.aiErrorRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,15 +15,19 @@ import javax.inject.Inject
 
 @HiltViewModel
 class RecipesViewModel @Inject constructor(
-    private val ai: AIProvider,
+    private val suggester: RecipeSuggester,
     private val repo: DiaryRepository,
 ) : ViewModel() {
 
     val ingredients = MutableStateFlow<List<String>>(emptyList())
     val suggestions = MutableStateFlow<List<Recipe>>(emptyList())
     val favorites = MutableStateFlow<List<Recipe>>(emptyList())
-    val isLoading = MutableStateFlow(false)
+    val isLoading = MutableStateFlow(false)        // first page
+    val isLoadingMore = MutableStateFlow(false)    // subsequent pages
+    val canLoadMore = MutableStateFlow(false)
     val errorRes = MutableStateFlow<Int?>(null)
+
+    private var offset = 0
 
     fun addIngredient(value: String) {
         val trimmed = value.trim()
@@ -38,12 +43,36 @@ class RecipesViewModel @Inject constructor(
         viewModelScope.launch {
             isLoading.value = true
             errorRes.value = null
+            offset = 0
+            suggestions.value = emptyList()
+            canLoadMore.value = false
             try {
-                suggestions.value = ai.suggestRecipes(ingredients.value)
+                val page = suggester.suggest(ingredients.value, offset = 0, limit = RECIPE_PAGE_SIZE)
+                suggestions.value = page
+                offset = page.size
+                canLoadMore.value = page.size == RECIPE_PAGE_SIZE
             } catch (e: Throwable) {
                 errorRes.value = aiErrorRes(e)
             } finally {
                 isLoading.value = false
+            }
+        }
+    }
+
+    fun loadMore() {
+        if (isLoadingMore.value || !canLoadMore.value) return
+        viewModelScope.launch {
+            isLoadingMore.value = true
+            errorRes.value = null
+            try {
+                val page = suggester.suggest(ingredients.value, offset = offset, limit = RECIPE_PAGE_SIZE)
+                suggestions.value = suggestions.value + page
+                offset += page.size
+                canLoadMore.value = page.size == RECIPE_PAGE_SIZE
+            } catch (e: Throwable) {
+                errorRes.value = aiErrorRes(e)
+            } finally {
+                isLoadingMore.value = false
             }
         }
     }

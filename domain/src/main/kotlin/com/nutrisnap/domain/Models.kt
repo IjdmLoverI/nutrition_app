@@ -45,14 +45,31 @@ data class Meal(
 /** Daily total — used by the diary summary. */
 fun Iterable<Meal>.totalMacros(): Macros = fold(Macros.ZERO) { acc, m -> acc + m.macros }
 
+/** One product + its weight, entered by hand in the Add-Meal form. */
+data class MealItem(val name: String, val grams: Int)
+
+/** Keep only the rows the user filled: non-blank name and positive grams. */
+fun mealItemsFrom(rows: Iterable<Pair<String, String>>): List<MealItem> =
+    rows.mapNotNull { (name, grams) ->
+        val g = grams.trim().toIntOrNull()
+        if (name.isBlank() || g == null || g <= 0) null else MealItem(name.trim(), g)
+    }
+
 @Serializable
 data class Recipe(
     val id: String = UUID.randomUUID().toString(),
     val title: String,
     val ingredients: List<String>,
     val steps: List<String>,
-    val macros: Macros,   // per serving
+    val macros: Macros,        // per serving; ZERO when unknown (TheMealDB recipes)
+    val imageUrl: String? = null,
+    val videoUrl: String? = null,
 )
+
+/** YouTube search for cooking a dish — the video fallback when no exact link. */
+fun youtubeSearchUrl(title: String): String =
+    "https://www.youtube.com/results?search_query=" +
+        java.net.URLEncoder.encode("how to cook $title", "UTF-8")
 
 /** What the vision provider returns for a photo, before the user edits it. */
 data class FoodRecognition(

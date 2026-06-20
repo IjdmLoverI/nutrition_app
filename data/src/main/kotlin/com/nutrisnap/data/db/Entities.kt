@@ -34,6 +34,8 @@ data class RecipeEntity(
     val protein: Double,
     val fat: Double,
     val carbs: Double,
+    val imageUrl: String? = null,
+    val videoUrl: String? = null,
 )
 
 /** Stores the recipe string lists as JSON in a single column. */

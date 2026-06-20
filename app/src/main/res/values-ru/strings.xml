@@ -44,7 +44,15 @@
     <!-- Diary -->
     <string name="diary_title">Сегодня</string>
     <string name="diary_calories">Калории</string>
-    <string name="diary_empty">Пока нет записей. Нажмите «Снимок», чтобы добавить.</string>
+    <string name="diary_empty">Пока нет записей. Нажмите «Снимок» или «Добавить», чтобы записать.</string>
+
+    <!-- Add Meal form -->
+    <string name="add_meal">Добавить</string>
+    <string name="meal_form_title">Новый приём пищи</string>
+    <string name="product">Продукт</string>
+    <string name="weight_grams">Граммы</string>
+    <string name="add_row">Добавить строку</string>
+    <string name="save_without_nutrition">Сохранить без КБЖУ</string>
 
     <!-- Capture -->
     <string name="recognizing">Распознаём…</string>
@@ -65,12 +73,16 @@
     <string name="your_ingredients">Ваши ингредиенты</string>
     <string name="add_ingredient">Добавить ингредиент</string>
     <string name="suggest_recipes">Подобрать рецепты</string>
+    <string name="load_more_recipes">Показать ещё</string>
+    <string name="no_more_recipes">Больше рецептов нет</string>
     <string name="suggestions">Предложения</string>
     <string name="favorites">Избранное</string>
     <string name="ingredients">Ингредиенты</string>
     <string name="steps">Шаги</string>
     <string name="save_to_favorites">В избранное</string>
     <string name="remove_from_favorites">Убрать из избранного</string>
+    <string name="recipe_watch_video">Как готовить</string>
+    <string name="recipe_photo">Фото блюда</string>
 
     <!-- Settings -->
     <string name="daily_goals">Дневные цели</string>

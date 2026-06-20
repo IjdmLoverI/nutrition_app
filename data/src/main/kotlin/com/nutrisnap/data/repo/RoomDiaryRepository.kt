@@ -49,10 +49,11 @@ private fun Meal.toEntity() = MealEntity(
 
 private fun RecipeEntity.toDomain() = Recipe(
     id = id, title = title, ingredients = ingredients, steps = steps,
-    macros = Macros(calories, protein, fat, carbs),
+    macros = Macros(calories, protein, fat, carbs), imageUrl = imageUrl, videoUrl = videoUrl,
 )
 
 private fun Recipe.toEntity() = RecipeEntity(
     id = id, title = title, ingredients = ingredients, steps = steps,
     calories = macros.calories, protein = macros.protein, fat = macros.fat, carbs = macros.carbs,
+    imageUrl = imageUrl, videoUrl = videoUrl,
 )

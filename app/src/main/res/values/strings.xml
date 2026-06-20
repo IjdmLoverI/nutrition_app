@@ -44,7 +44,15 @@
     <!-- Diary -->
     <string name="diary_title">Today</string>
     <string name="diary_calories">Calories</string>
-    <string name="diary_empty">No meals logged yet. Tap Snap to add one.</string>
+    <string name="diary_empty">No meals logged yet. Tap Snap or Add Meal to log one.</string>
+
+    <!-- Add Meal form -->
+    <string name="add_meal">Add Meal</string>
+    <string name="meal_form_title">Add meal</string>
+    <string name="product">Product</string>
+    <string name="weight_grams">Grams</string>
+    <string name="add_row">Add row</string>
+    <string name="save_without_nutrition">Save without nutrition</string>
 
     <!-- Capture -->
     <string name="recognizing">Recognizing…</string>
@@ -65,12 +73,16 @@
     <string name="your_ingredients">Your ingredients</string>
     <string name="add_ingredient">Add an ingredient</string>
     <string name="suggest_recipes">Suggest recipes</string>
+    <string name="load_more_recipes">Load more recipes</string>
+    <string name="no_more_recipes">No more recipes</string>
     <string name="suggestions">Suggestions</string>
     <string name="favorites">Favorites</string>
     <string name="ingredients">Ingredients</string>
     <string name="steps">Steps</string>
     <string name="save_to_favorites">Save to favorites</string>
     <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="recipe_watch_video">Watch how to cook</string>
+    <string name="recipe_photo">Dish photo</string>
 
     <!-- Settings -->
     <string name="daily_goals">Daily goals</string>

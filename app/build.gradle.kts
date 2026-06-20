@@ -79,4 +79,6 @@ dependencies {
 
     // Health Connect permission contracts are used from the UI layer
     implementation(libs.health.connect)
+
+    implementation(libs.coil.compose)   // async recipe images
 }

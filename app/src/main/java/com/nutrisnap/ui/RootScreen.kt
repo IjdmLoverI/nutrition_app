@@ -31,6 +31,7 @@ import androidx.navigation.compose.rememberNavController
 import com.nutrisnap.R
 import com.nutrisnap.ui.capture.CaptureScreen
 import com.nutrisnap.ui.diary.DiaryScreen
+import com.nutrisnap.ui.diary.MealFormScreen
 import com.nutrisnap.ui.history.HistoryScreen
 import com.nutrisnap.ui.onboarding.OnboardingScreen
 import com.nutrisnap.ui.recipes.RecipesScreen
@@ -80,11 +81,12 @@ private fun MainScaffold() {
         },
     ) { padding ->
         NavHost(nav, startDestination = Dest.Diary.route, modifier = Modifier.padding(padding)) {
-            composable(Dest.Diary.route) { DiaryScreen() }
+            composable(Dest.Diary.route) { DiaryScreen(onAddMeal = { nav.navigate("mealform") }) }
             composable(Dest.Capture.route) { CaptureScreen() }
             composable(Dest.History.route) { HistoryScreen() }
             composable(Dest.Recipes.route) { RecipesScreen() }
             composable(Dest.Settings.route) { SettingsScreen() }
+            composable("mealform") { MealFormScreen(onDone = { nav.popBackStack() }) }
         }
     }
 }

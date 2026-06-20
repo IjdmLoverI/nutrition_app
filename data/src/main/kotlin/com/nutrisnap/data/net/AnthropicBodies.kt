@@ -48,6 +48,28 @@ internal object AnthropicBodies {
         }
     }
 
+    fun estimate(items: List<com.nutrisnap.domain.MealItem>): JsonObject = buildJsonObject {
+        put("model", MODEL)
+        put("max_tokens", 1024)
+        put("system",
+            "You are a nutrition estimator. Estimate the TOTAL nutrition for the listed " +
+            "foods at the given gram weights. Grams for macros, kcal for calories. " +
+            "Set name to a short summary label for the meal (never empty).")
+        putJsonArray("messages") {
+            addJsonObject {
+                put("role", "user")
+                put("content", "Estimate total nutrition for: " +
+                    items.joinToString(", ") { "${it.grams} g ${it.name}" } + ".")
+            }
+        }
+        putJsonObject("output_config") {
+            putJsonObject("format") {
+                put("type", "json_schema")
+                put("schema", recognitionSchema)
+            }
+        }
+    }
+
     fun recipes(ingredients: List<String>): JsonObject = buildJsonObject {
         put("model", MODEL)
         put("max_tokens", 2048)

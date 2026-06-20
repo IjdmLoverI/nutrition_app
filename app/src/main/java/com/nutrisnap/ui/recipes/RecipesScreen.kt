@@ -2,12 +2,14 @@ package com.nutrisnap.ui.recipes
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -36,13 +38,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
 import com.nutrisnap.R
 import com.nutrisnap.domain.Recipe
+import com.nutrisnap.domain.youtubeSearchUrl
 import com.nutrisnap.ui.components.MacroSummary
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -69,6 +77,8 @@ fun RecipesScreen(vm: RecipesViewModel = hiltViewModel()) {
     val suggestions by vm.suggestions.collectAsState()
     val favorites by vm.favorites.collectAsState()
     val isLoading by vm.isLoading.collectAsState()
+    val isLoadingMore by vm.isLoadingMore.collectAsState()
+    val canLoadMore by vm.canLoadMore.collectAsState()
     val errorRes by vm.errorRes.collectAsState()
     var input by remember { mutableStateOf("") }
 
@@ -98,6 +108,7 @@ fun RecipesScreen(vm: RecipesViewModel = hiltViewModel()) {
                                 selected = false,
                                 onClick = { vm.removeIngredient(index) },
                                 label = { Text(item) },
+                                leadingIcon = { Text(ingredientEmoji(item)) },
                                 trailingIcon = {
                                     Icon(Icons.Filled.Close, contentDescription = "remove",
                                         modifier = Modifier.size(18.dp))
@@ -122,6 +133,18 @@ fun RecipesScreen(vm: RecipesViewModel = hiltViewModel()) {
             if (suggestions.isNotEmpty()) {
                 item { SectionHeader(stringResource(R.string.suggestions)) }
                 items(suggestions, key = { "s_${it.id}" }) { RecipeRow(it) { selected = it } }
+                item {
+                    Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
+                        when {
+                            isLoadingMore -> CircularProgressIndicator()
+                            canLoadMore -> OutlinedButton(onClick = { vm.loadMore() }, modifier = Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.load_more_recipes))
+                            }
+                            else -> Text(stringResource(R.string.no_more_recipes),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
             }
             if (favorites.isNotEmpty()) {
                 item { SectionHeader(stringResource(R.string.favorites)) }
@@ -139,10 +162,24 @@ private fun SectionHeader(text: String) {
 
 @Composable
 private fun RecipeRow(recipe: Recipe, onClick: () -> Unit) {
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 6.dp)) {
-        Text(recipe.title)
-        Text("${recipe.macros.calories} kcal · P ${recipe.macros.protein.toInt()} F ${recipe.macros.fat.toInt()} C ${recipe.macros.carbs.toInt()}",
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        recipe.imageUrl?.let { url ->
+            AsyncImage(
+                model = url, contentDescription = null, contentScale = ContentScale.Crop,
+                modifier = Modifier.size(56.dp).clip(RoundedCornerShape(8.dp)),
+            )
+        }
+        Column(Modifier.weight(1f)) {
+            Text(recipe.title)
+            if (recipe.macros.calories > 0) {
+                Text("${recipe.macros.calories} kcal · P ${recipe.macros.protein.toInt()} F ${recipe.macros.fat.toInt()} C ${recipe.macros.carbs.toInt()}",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }
 
@@ -155,8 +192,24 @@ private fun RecipeDetail(recipe: Recipe, isFavorite: Boolean, onBack: () -> Unit
             navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } },
         )
     }) { padding ->
+        val uriHandler = LocalUriHandler.current
         LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            item { MacroSummary(total = recipe.macros, goals = null) }
+            recipe.imageUrl?.let { url ->
+                item {
+                    AsyncImage(
+                        model = url, contentDescription = stringResource(R.string.recipe_photo),
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(12.dp)),
+                    )
+                }
+            }
+            item {
+                Button(
+                    onClick = { uriHandler.openUri(recipe.videoUrl ?: youtubeSearchUrl(recipe.title)) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(stringResource(R.string.recipe_watch_video)) }
+            }
+            if (recipe.macros.calories > 0) item { MacroSummary(total = recipe.macros, goals = null) }
             item { SectionHeader(stringResource(R.string.ingredients)) }
             items(recipe.ingredients) { Text("• $it") }
             item { SectionHeader(stringResource(R.string.steps)) }
