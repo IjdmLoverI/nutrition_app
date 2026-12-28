@@ -1,15 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Trusts normal system CAs PLUS the bundled Avast Web/Mail Shield root.
-  This is a DEV/testing accommodation: the build machine runs Avast, which
-  intercepts HTTPS with its own CA that the Android trust store doesn't know.
-  For a real release build, drop the @raw/proxy_ca anchor (and res/raw/proxy_ca.pem).
--->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
-            <certificates src="@raw/proxy_ca" />
         </trust-anchors>
     </base-config>
 </network-security-config>
