@@ -96,12 +96,6 @@ parsing, including failure cases) — no emulator needed.
   alpha and its API churns. If `NutritionRecord(...)` or `Metadata` fails to
   compile after a version bump, it's almost always a param/metadata rename — see
   `HealthConnectStore.kt` and the Health Connect release notes.
-- **Dev-only TLS workaround.** `res/raw/proxy_ca.pem` (the Avast "Web/Mail
-  Shield" root CA) and `res/xml/network_security_config.xml` exist only so the
-  app's HTTPS calls work on a dev machine where Avast antivirus intercepts TLS.
-  They are **not** needed in general and should be removed for a real release —
-  delete the `<certificates src="@raw/proxy_ca" />` anchor (and the PEM), and the
-  app will trust the normal system CAs.
 
 ---
 
